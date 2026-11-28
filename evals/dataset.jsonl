@@ -1,0 +1,12 @@
+{"question": "How long do I have to return an item?", "answer": "30 days from delivery", "answerable": true}
+{"question": "Can I return something I wore once?", "answer": "No, items must be unworn with tags", "answerable": true}
+{"question": "How much is shipping to Canada?", "answer": "$9.99, 5-10 business days", "answerable": true}
+{"question": "Is shipping free in the US?", "answer": "Free on orders $50+, else $5.99 standard", "answerable": true}
+{"question": "What size is a women's US 6?", "answer": "Size S (bust 34-35, waist 26-27)", "answerable": true}
+{"question": "Should I size up for linen?", "answer": "Yes, linen runs small", "answerable": true}
+{"question": "How long do refunds take?", "answer": "5-7 business days after we receive the item", "answerable": true}
+{"question": "Can I cancel my order?", "answer": "Yes, within 1 hour via Order History", "answerable": true}
+{"question": "My package says delivered but it's not here. What do I do?", "answer": "Check neighbors, wait 24h, then contact us", "answerable": true}
+{"question": "Do you accept returns on final sale items?", "answer": "No, final sale cannot be returned", "answerable": true}
+{"question": "Do you sell electronics?", "answer": "I don't know", "answerable": false, "reason": "out of scope"}
+{"question": "What's the CEO's phone number?", "answer": "I don't know", "answerable": false, "reason": "not in docs"}
