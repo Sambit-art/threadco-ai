@@ -64,3 +64,25 @@ CREATE TABLE tickets (
     status VARCHAR(50),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+
+CREATE TABLE IF NOT EXISTS doc_chunks (
+    id            BIGSERIAL PRIMARY KEY,
+    source_file   TEXT NOT NULL,
+    -- chunk_text    TEXT NOT NULL,             -- what the LLM sees
+    embed_text    TEXT NOT NULL,             -- what was embedded (often identical)
+    embedding     vector(384) NOT NULL,      -- MiniLM-L12-v2 = 384 dims
+    headings      TEXT[],                    -- heading path, e.g. {'4','4.2'}
+    page_numbers  INT[],                     -- provenance from doc_items
+    element_kinds TEXT[],                    -- ['paragraph','table',...]
+    created_at    TIMESTAMPTZ DEFAULT now(),
+    search_vector TSVECTOR
+    GENERATED ALWAYS AS (
+        to_tsvector('english', embed_text)
+    ) STORED
+);
+
+-- Vector index for fast similarity search
+CREATE INDEX ON doc_chunks USING hnsw (embedding vector_cosine_ops);
+
+CREATE INDEX idx_search_vector ON public.doc_chunks USING GIN(search_vector);
