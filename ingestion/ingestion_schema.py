@@ -1,16 +1,10 @@
-from datetime import date
-from typing import Literal
+from dataclasses import dataclass
 
-from pydantic import BaseModel
-
-
-class Chunk(BaseModel):
-    id: str
-    doc_id: str
-    text: str
-    section_path: str          # e.g. "Travel Policy > International > Visas"
-    department: str
-    access_level: Literal["public", "internal", "restricted"]
-    effective_date: date
-    version: int
-    embedding: list[float] | None = None
+@dataclass
+class Record:
+    chunk: str
+    embed_texts: str
+    embeddings: list[float]
+    headings: list[str]
+    pages: list[str]
+    kinds: list[str]
