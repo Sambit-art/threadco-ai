@@ -23,28 +23,28 @@ services:
       timeout: 5s
       retries: 10
 
-  seeder:
-    image: python:3.11-slim
-    container_name: pg_seeder
-    restart: "no"
+  # seeder:
+  #   image: python:3.11-slim
+  #   container_name: pg_seeder
+  #   restart: "no"
 
-    depends_on:
-      postgres:
-        condition: service_healthy
+  #   depends_on:
+  #     postgres:
+  #       condition: service_healthy
 
-    environment:
-      POSTGRES_HOST: postgres
-      POSTGRES_PORT: ${POSTGRES_PORT:-5432}
-      POSTGRES_DB: ${POSTGRES_DB}
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+  #   environment:
+  #     POSTGRES_HOST: postgres
+  #     POSTGRES_PORT: ${POSTGRES_PORT:-5432}
+  #     POSTGRES_DB: ${POSTGRES_DB}
+  #     POSTGRES_USER: ${POSTGRES_USER}
+  #     POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
 
-    volumes:
-      - ./postgres/init/seed.py:/app/seed.py
+  #   volumes:
+  #     - ./postgres/init/seed.py:/app/seed.py
 
-    command: >
-      bash -c "pip install --no-cache-dir faker psycopg2-binary &&
-      python /app/seed.py"
+  #   command: >
+  #     bash -c "pip install --no-cache-dir faker psycopg2-binary &&
+  #     python /app/seed.py"
 
 volumes:
   postgres_data:

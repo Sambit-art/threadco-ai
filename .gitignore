@@ -2,3 +2,4 @@ plans/
 .env
 .idea
 __pycache__
+*.pdf

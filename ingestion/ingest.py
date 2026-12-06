@@ -1,7 +1,15 @@
-from docling.document_converter import DocumentConverter
+from ingestion.heading_aware_chunker import HeadingAwareIngestion
 
-src = "./sample_policy_and_procedures_manual.pdf"
+src = "./ingestion/What_is_a_planet_final.doc.pdf"
 
 
-converter = DocumentConverter()
-result = converter.convert(src)
+def ingest():
+    chunking = HeadingAwareIngestion(src)
+    print(f" chunk created :  {len(chunking.embed_texts)}")
+    chunking.create_embeddings()
+    chunking.create_record()
+    chunking.save_to_pg()
+
+
+if __name__ == "__main__":
+    ingest()

@@ -1,3 +1,4 @@
+import hashlib
 import json
 import psycopg
 from docling.chunking import HierarchicalChunker
@@ -22,7 +23,7 @@ class HierarchicalIngestion:
         self.chunker = HierarchicalChunker()
         self.chunks = list(self.chunker.chunk(self.doc))
         self.embed_texts = [self.chunker.contextualize(chunk=c) for c in self.chunks]
-        self.records = []
+        self.records: list[Record] = []
         self.is_written = False
 
     def create_embeddings(self):
@@ -56,6 +57,7 @@ class HierarchicalIngestion:
                     headings=headings,
                     pages=pages,
                     kinds=kinds,
+                    chunk_hash=hashlib.sha256(et.encode("utf-8")).hexdigest(),
                 )
             )
 

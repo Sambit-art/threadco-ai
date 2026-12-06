@@ -76,6 +76,7 @@ CREATE TABLE IF NOT EXISTS doc_chunks (
     page_numbers  INT[],                     -- provenance from doc_items
     element_kinds TEXT[],                    -- ['paragraph','table',...]
     created_at    TIMESTAMPTZ DEFAULT now(),
+    chunk_hash    VARCHAR(64),
     search_vector TSVECTOR
     GENERATED ALWAYS AS (
         to_tsvector('english', embed_text)

@@ -4,17 +4,15 @@ from transformers import AutoTokenizer
 from docling.document_converter import DocumentConverter
 from sentence_transformers import SentenceTransformer
 from pgvector.psycopg import register_vector
+from ingestion.ingestion_schema import Record
 import psycopg
 from dotenv import load_dotenv
+import hashlib
 
-from ingestion.ingestion_schema import Record
 
 load_dotenv()
 
 EMBED_MODEL_ID = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
-
-
-
 
 
 class HeadingAwareIngestion:
@@ -69,6 +67,7 @@ class HeadingAwareIngestion:
                     headings=headings,
                     pages=pages,
                     kinds=kinds,
+                    chunk_hash=hashlib.sha256(et.encode("utf-8")).hexdigest(),
                 )
             )
 
@@ -87,8 +86,8 @@ class HeadingAwareIngestion:
                 cur.executemany(
                     """
                     INSERT INTO doc_chunks
-                        (source_file, embed_text, embedding, headings, page_numbers, element_kinds)
-                    VALUES (%s, %s, %s, %s, %s, %s)
+                        (source_file, embed_text, embedding, headings, page_numbers, element_kinds, chunk_hash)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s)
                 """,
                     [
                         (
@@ -98,10 +97,12 @@ class HeadingAwareIngestion:
                             r.headings,
                             r.pages,
                             r.kinds,
+                            r.chunk_hash,
                         )
                         for r in self.records
                     ],
                 )
+                print(cur._last_query)
             conn.commit()
         self.is_written = True
         print(f"Inserted {len(self.records)} chunks")
